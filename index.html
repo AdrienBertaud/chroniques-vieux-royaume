@@ -6,7 +6,18 @@
 <title>Accueil · Une campagne de jeu de rôle dans le Vieux Royaume</title>
 <link rel="stylesheet" href="style.css?v=e5cb7d56">
 
-<style>a.livre-card { border: 2px solid var(--accent) !important; }</style>
+<style>
+.livre-box { border: 2px solid var(--accent); border-radius: 10px; padding: 8px 14px 12px; margin: 0 0 20px;
+  background: var(--paper); font-family: system-ui, sans-serif; }
+.livre-box h3 { margin: 6px 0; }
+.livre-box p { margin: 4px 0 8px; }
+.livre-box .act, .livre-box .done { display: block; margin: 6px 0; padding: 8px 12px; border: 1px solid var(--line);
+  border-radius: 8px; text-decoration: none; color: var(--ink); }
+.livre-box .act:hover { border-color: var(--accent); }
+.livre-box .act.ghost { border-style: dashed; }
+.livre-box .done { color: var(--muted); }
+a.livre-card { border: 2px solid var(--accent) !important; }
+</style><script src="livre-data.js?v=d27545f2a7" defer></script><script src="livre-site.js?v=d27545f2a7" defer></script>
 </head>
 <body>
 <header><span class="session-timer" data-start="2026-11-22T14:00" data-minutes="240" hidden></span><script>(()=>{const t=document.currentScript.previousElementSibling;
@@ -20,21 +31,11 @@ if(now<start){const d=new Date(start),p=n=>String(n).padStart(2,"0");t.classList
 t.innerHTML="📅 Début : "+p(d.getDate())+"/"+p(d.getMonth()+1)+" "+p(d.getHours())+":"+p(d.getMinutes())+'<span class="long"> · durée prévue '+f(end-start).replace(/ 00$/,"")+"</span>"}
 else if(now<=end){t.classList.remove("over");t.textContent="⏳ "+f(end-now,true)}
 else{t.classList.add("over");t.textContent="⌛ Fin de la séance (+"+f(now-end)+")"}};
-tick();setInterval(tick,1000)})()</script><button class="music-btn" type="button" data-src="audio/pippin-the-hunchback.mp3" title="Musique : Pippin the Hunchback" aria-label="Musique">♪</button><script>(()=>{const b=document.currentScript.previousElementSibling,src=b.dataset.src;
-const a=new Audio(src);a.loop=true;a.volume=.35;
-const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const t=parseFloat(get("music-time:"+src)||"0");if(t>0)a.currentTime=t;
-const show=()=>{b.classList.toggle("playing",!a.paused);b.textContent=a.paused?"♪":"❚❚"};
-a.addEventListener("play",show);a.addEventListener("pause",show);
-b.addEventListener("click",()=>{if(a.paused){set("music-off","0");a.play()}else{set("music-off","1");a.pause()}});
-addEventListener("pagehide",()=>set("music-time:"+src,String(a.currentTime)));
-if(get("music-off")!=="1")a.play().catch(()=>{
-addEventListener("pointerdown",e=>{if(e.target!==b&&a.paused&&get("music-off")!=="1")a.play().catch(()=>{})},{once:true})});
-show()})()</script><div class="bar">
+tick();setInterval(tick,1000)})()</script><div class="bar">
 <button class="burger" aria-label="Menu" aria-expanded="false"
   onclick="const h=this.closest('header');const o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)">
 <span class="lines"><span></span><span></span><span></span></span></button></div>
-<nav><a href="index.html" class=active>Accueil</a><a href="livre.html" class="livre-link">🎲 Jouer</a>
+<nav><a href="index.html" class=active>Accueil</a>
 <a href="journal.html">Campagne</a>
 <a href="quetes.html">Quêtes</a>
 <a href="pnj.html">Personnages</a>
@@ -47,14 +48,13 @@ show()})()</script><div class="bar">
 <p>« Je me suis fait avoir. Je suis devenu un héros. »</p>
 <p>— Jean-Philippe Jaworski, <em>Gagner la guerre</em></p>
 </blockquote>
-<p>Ce site est destiné à une table de joueurs de <strong>jeu de rôle</strong>. Il résume une campagne, qui se déroule dans le Vieux Royaume, l'univers de fiction créé par l'écrivain <a href="sources.html#l-auteur">Jean-Philippe Jaworski</a>.</p><ul class="cards home-cards"><li><a class="with-thumb livre-card" href="livre.html"><img class="mini" src="carte-livre-mini.jpg" alt=""><span class="who">Jouer<small>Dernier épisode de la campagne : dimanche 22 novembre 2026 à 14 h 00</small></span></a></li>
+<p>Ce site est destiné à une table de joueurs de <strong>jeu de rôle</strong>. Il résume une campagne, qui se déroule dans le Vieux Royaume, l'univers de fiction créé par l'écrivain <a href="sources.html#l-auteur">Jean-Philippe Jaworski</a>.</p><ul class="cards home-cards"><li><a class="with-thumb livre-card" href="livre.html"><img class="mini" src="carte-livre-mini.jpg" alt=""><span class="who">Jouer<small>La nuit de l&#x27;Index : dernier épisode de la campagne</small></span></a></li>
 <li><a class="with-thumb" href="journal.html"><img class="mini" src="img/thumb-inline-fete-forraine.jpg?v=49c8def3" alt="" loading="lazy"><span class="who">Campagne<small>Le récit de nos sessions, arc par arc</small></span></a></li>
 <li><a class="with-thumb" href="quetes.html"><img class="mini" src="img/thumb-inline-conque.jpg?v=ea101542" alt="" loading="lazy"><span class="who">Quêtes<small>Les quêtes ouvertes, à surveiller et terminées</small></span></a></li>
 <li><a class="with-thumb" href="pnj.html"><img class="mini" src="img/thumb-inline-les-hersos-apres-avoir-recuperer-l-armee-des-morts.jpg?v=fb983128" alt="" loading="lazy"><span class="who">Personnages<small>Les héros et les personnages rencontrés</small></span></a></li>
 <li><a class="with-thumb" href="carte.html"><img class="mini" src="img/thumb-inline-vieux-royaume.jpg?v=c9d7b25b" alt="" loading="lazy"><span class="who">Carte<small>Le Vieux Royaume, ses villes et ses lieux</small></span></a></li>
 <li><a class="with-thumb" href="histoire.html"><img class="mini" src="img/thumb-inline-01-forge-des-gemmes.jpg?v=b6db068b" alt="" loading="lazy"><span class="who">Lore<small>L&#x27;histoire, les mythes, les religions et les langues</small></span></a></li>
 </ul>
-<footer class="music-credit">Musique : « Pippin the Hunchback », Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a></footer>
 <nav class="prev-next"><a href="histoire.html">← Lore</a><span></span><a href="journal.html">Campagne →</a></nav>
 </main>
 </body>

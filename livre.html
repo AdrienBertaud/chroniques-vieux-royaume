@@ -3,13 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jouer</title>
+<title>La nuit de l&#x27;Index</title>
 <link rel="stylesheet" href="style.css?v=e5cb7d56">
 <style>
 header .session-timer { display: none !important; }
 #game #clock { font-weight: 600; color: var(--accent); }
 #game .state .so { color: #3b82f6; }
 #game button.search { border-style: dotted; }
+.state .bric { background: none; border: none; color: inherit; font: inherit; padding: 0; cursor: pointer; text-decoration: underline dotted; }
+.party { display: grid; gap: 8px; margin-top: 22px; clear: both; }
+@media (max-width: 560px) { .party .lbl { display: none; } .party { gap: 5px; } .party table { font-size: .75em !important; padding: 3px 4px !important; } .party th { padding-right: 2px !important; } }
+#new-version { position: sticky; top: 0; z-index: 50; display: flex; gap: 12px; align-items: center; justify-content: center;
+  padding: 8px 12px; background: #16a34a; color: #fff; font: 600 .95em system-ui, sans-serif; }
+#new-version button { margin: 0; }
+#game .next-step { color: var(--muted); font-style: italic; margin: 6px 0 22px; border-bottom: 1px dashed var(--line); padding-bottom: 10px; }
+#game .way { color: #16a34a; font-weight: 700; } #game .way-btn { outline: 3px solid #22c55e; outline-offset: 2px; }
+#game .best { outline: 3px solid #22c55e; outline-offset: 2px; background: rgba(34, 197, 94, .18); }
+#game .mark.best { outline-offset: 0; }
+.hero-box .spells { margin: 4px 0 0; font-size: .9em; } .hero-spells { display: flex; flex-direction: column; gap: 4px; margin: 4px 0; }
+.hero-spells button { text-align: left; }
+.party table { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font: .85em system-ui, sans-serif; width: 100%; border-collapse: separate; padding: 4px 8px; }
+.party caption { text-align: left; font-weight: 700; padding: 2px 0; } .party th { text-align: left; font-weight: 400; color: var(--muted); padding-right: 8px; white-space: nowrap; }
+.rest-line { margin: 18px 0 0; } #game .vision { font-weight: 600; } #game .hint { border-left: 3px solid var(--accent); padding: 4px 10px; font-style: italic; } .objets li { margin: 4px 0; } .objets .note { display: inline-block; vertical-align: top; }
+.note summary { cursor: pointer; } #game .note blockquote, #game .note blockquote p { margin: 6px 0 10px; text-align: left; }
+#game .party th, #game .party td { border: none; background: none; padding: 1px 4px; vertical-align: baseline; }
+.party .so { color: #3b82f6; } .party table.down { opacity: .55; }
+.spells ul { margin: 6px 0; } .spells ul.bric { color: var(--muted); }
+.spells { margin-top: 18px; } .spells summary { cursor: pointer; color: var(--muted); }
+#game figure.portrait { float: right; width: 34%; max-width: 200px; margin: 4px 0 10px 16px; }
+#game figure.portrait img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+#game h2, #game #choices, #game .ko, #game .end { clear: both; }
 .music-line { margin-top: 32px; color: var(--muted); font: .8em system-ui, sans-serif; }
 #game .state { font: .9em system-ui, sans-serif; background: var(--paper); border: 1px solid var(--line);
   border-radius: 8px; padding: 8px 12px; }
@@ -23,7 +46,8 @@ header .session-timer { display: none !important; }
 #choices { display: grid; gap: 8px; margin: 24px 0 8px; }
 #choices small, .heroes small { color: var(--muted); font-family: system-ui, sans-serif; margin-left: 6px; }
 .heroes { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-.heroes button small, .modes button small { display: block; margin: 4px 0 0; }
+.heroes button small, .heroes .hero small, .modes button small { display: block; margin: 4px 0 0; }
+#game .heroes .hero { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--paper); }
 #game .heroes button.picked { border: 2px solid var(--accent); }
 .modes { display: grid; gap: 8px; }
 .modes .join { display: flex; gap: 8px; }
@@ -41,7 +65,9 @@ header .session-timer { display: none !important; }
 #friends button { padding: 2px 10px; margin-left: 6px; font-size: .9em; }
 .tools { margin-top: 40px; display: flex; justify-content: space-between; align-items: center;
   color: var(--muted); font: .85em system-ui, sans-serif; }
-.map { position: relative; margin: 12px 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.map-scroll { overflow: auto; max-height: 78vh; margin: 8px 0 12px; border: 1px solid var(--line); border-radius: 8px; }
+.map-tools { display: flex; gap: 6px; align-items: center; } .map-tools button { min-width: 36px; font-size: 1.1em; }
+.map { position: relative; margin: 0; overflow: hidden; }
 .map img { width: 100%; display: block; }
 #game .mark { position: absolute; transform: translate(-50%, -50%); width: 22px; height: 22px; padding: 0;
   border-radius: 50%; background: var(--accent); border: 3px solid var(--paper); box-shadow: 0 1px 4px #0008; }
@@ -68,7 +94,7 @@ header .session-timer { display: none !important; }
 .livre-box .act.ghost { border-style: dashed; }
 .livre-box .done { color: var(--muted); }
 a.livre-card { border: 2px solid var(--accent) !important; }
-.teaser-when { font-size: 1.15em; } .teaser-count { font: 600 1.4em system-ui, sans-serif; color: var(--accent); }</style>
+</style>
 </head>
 <body>
 <header><span class="session-timer" data-start="2026-11-22T14:00" data-minutes="240" hidden></span><script>(()=>{const t=document.currentScript.previousElementSibling;
@@ -92,25 +118,897 @@ tick();setInterval(tick,1000)})()</script><div class="bar">
 <a href="pnj.html">Personnages</a>
 <a href="carte.html">Carte</a>
 <a href="histoire.html">Lore</a></nav></header>
-<main><h1>Dernier épisode de la campagne</h1>
-<p class="teaser-when">Le jeu commencera le <strong>dimanche 22 novembre 2026 à 14 h 00</strong>, pour une durée de <strong>4 h</strong>.</p>
-<p id="teaser-count" class="teaser-count"></p>
-<p>Ce jour-là, cette page deviendra le jeu : un livre dont vous êtes le héros, à jouer seul ou en groupe, depuis votre
-ordinateur ou votre téléphone. Vous choisirez votre héros, vous vous déplacerez sur la carte, et le chronomètre tournera.</p>
-<p>Pour vous préparer, relisez le <a href="journal.html">récit de la campagne</a> et les <a href="quetes.html">quêtes</a>.
-Revoyez les <a href="pnj.html">personnages</a> que vous avez rencontrés, et où ils se trouvent. Parcourez la
-<a href="carte.html">carte</a>, puis le <a href="histoire.html">lore</a> : cela pourrait vous servir.</p>
-<script>(() => {
-  const start = new Date("2026-11-22T14:00").getTime(), out = document.getElementById("teaser-count");
-  const tick = () => {
-    const ms = start - Date.now();
-    if (ms <= 0) { out.textContent = "C'est l'heure ! Le jeu ouvre dans quelques minutes : rechargez la page."; return; }
-    const m = Math.ceil(ms / 60000), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
-    out.textContent = "⏳ Dans " + (d ? d + " j " : "") + h + " h " + String(m % 60).padStart(2, "0") + " min";
+<main><div id="game"></div></main>
+<script src="livre-data.js?v=d27545f2a7"></script>
+<script>
+var KEY = "livre-nuit-index", KEYME = "livre-nuit-index-moi";
+function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+function store(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+// MOI: this screen ({code}: the code of its game). S: the game, played by the whole party at once.
+var MOI = load(KEYME);
+var AUDIO = new Audio(), MUSIC_ON = load("livre-musique") !== false;
+AUDIO.loop = true; AUDIO.volume = 0.6;
+// The music of the last section of the path that has one.
+function musicSrc() {
+  for (let i = (S && S.path ? S.path.length : 0) - 1; i >= 0; i--) { const m = (BOOK.sections[S.path[i]] || {}).music; if (m) return m; }
+  return null;
+}
+function music() {
+  const src = S ? musicSrc() : null;
+  if (!src) { AUDIO.pause(); return; }
+  if (!AUDIO.src.endsWith(src)) {
+    AUDIO.src = src;
+    const t = load("livre-musique-temps");  // where the music was on the last page (game or site)
+    if (t && t.src === src) AUDIO.currentTime = t.t;
+  }
+  if (MUSIC_ON) AUDIO.play().catch(() => {}); else AUDIO.pause();
+}
+addEventListener("pagehide", () => { const src = S && musicSrc(); if (src) store("livre-musique-temps", {src, t: AUDIO.currentTime}); });
+function toggleMusic() { MUSIC_ON = !MUSIC_ON; store("livre-musique", MUSIC_ON); render(); }
+// Browsers block sound until the visitor clicks the page (after a reload, for example): any click starts it.
+document.addEventListener("pointerdown", () => { if (MUSIC_ON && AUDIO.paused && S) music(); });
+if (MOI && !MOI.code) MOI = null;  // a game of the older version (one hero per player)
+var S = MOI ? load(KEY) : null;
+if (S && !S.heroes) S = null;
+var LAST_AT = null, KILA_NEXT = false;
+function goKila(id) {
+  if (!confirm("Demander à Kila de prendre la forme du dragon Aldryx pour vous porter ? Elle ne pourra le faire qu'une seule fois dans toute l'aventure.")) return;
+  KILA_NEXT = true; go(id);
+}
+function $(id) { return document.getElementById(id); }
+// Debug mode, only in the game master's local copy: livre.html?debug asks the result of every die.
+var DEBUG = !!window.DEBUG_OK && /[?&]debug\b/.test(location.search);
+function die(n, ask = true) {  // ask: false for the dice of time (searches, scenes), which do not matter
+  if (DEBUG && ask) {
+    const k = parseInt(prompt(`🐞 Résultat du d${n} ? (1 à ${n} ; vide : au hasard)`), 10);
+    if (k >= 1 && k <= n) return k;
+  }
+  return 1 + Math.floor(Math.random() * n);
+}
+
+function heroOf(key) { return BOOK.heroes.find(h => h.key === key); }
+function isHero(w) { return BOOK.heroes.some(h => h.key === w.toLowerCase()); }
+function present() { return BOOK.party; }  // the heroes who play: all of them, except Embla
+function hs(key) { return S.heroes[key]; }  // wounds (bl) and spells (so) of one hero
+function malus(key) { return Math.round(hs(key).bl / 3); }  // as on the Google Sheet: -ROUND(wounds/3) on each stat
+// A fight spell cast in this scene (« arme magique », « rage »): a bonus to the stat until the scene ends.
+function bonus(key, stat) {
+  return S.buffs && S.buffs.at === S.at ? S.buffs.list.filter(b => b.k === key && b.stat === stat).reduce((n, b) => n + b.n, 0) : 0;
+}
+function statOf(key, stat) { return heroOf(key)[stat] - malusOf(key, stat) + bonus(key, stat); }
+// The bag: objects, bricoles and gems, in kg, shared by the heroes. Each full 5 kg of a hero's share cost 1 VIT.
+function bagKg() {
+  const w = BOOK.weights || {}, gems = S.codes.filter(c => c.startsWith("PIERRE-")).length;
+  return [...(S.objets || []), ...(S.bric || [])].reduce((n, o) => n + (w[o] ?? .1), 0) + gems * (w.gem || .2);
+}
+function heroKg() { return bagKg() / present().length; }  // each hero carries a share of the bag
+function loadMalus() { return Math.floor(heroKg() / (BOOK.loadStep || 5)); }
+function malusOf(key, stat) { return malus(key) + (stat === "CHA" ? hs(key).so : 0) + (stat === "VIT" ? loadMalus() : 0); }  // and spells (E2) on CHA
+function down(key) { return hs(key).bl >= BOOK.blmax; }
+function named(ch) { const w = (ch.c || "").split(/\s+/).find(w => w && w[0] !== "!" && w[0] !== "#" && isHero(w)); return w ? w.toLowerCase() : null; }
+// In a choice, a hero name means that hero is in the party. In a text, it means the reader's hero: there is none,
+// the party plays together, so « [!Azog] » texts (with the hero's name) are shown.
+function ok(cond, choice) {
+  if (!cond) return true;
+  return cond.split(/\s+/).every(w => {
+    const count = w.match(/^#([\w-]+)([<>])(\d+)$/);  // how many code words start with a prefix
+    if (count) { const n = S.codes.filter(c => c.startsWith(count[1].toUpperCase())).length;
+                 return count[2] === "<" ? n < +count[3] : n > +count[3]; }
+    const neg = w[0] === "!", x = neg ? w.slice(1) : w;
+    const has = x.toUpperCase() === "PREMIERE" ? S.path.filter(p => p === S.at).length <= 1  // first visit of this section
+      : isHero(x) ? choice && present().includes(x.toLowerCase())
+      : S.codes.includes(x.toUpperCase());
+    return neg ? !has : has;
+  });
+}
+function heroState(h) { return {bl: h.bl, so: h.so, stepbl: h.bl, stepso: h.so}; }
+function base() {  // the effects of the first section count from the start (the sač, for example)
+  const st = {at: BOOK.start, step: BOOK.start, lieu: BOOK.sections.garches ? "garches" : null, path: [BOOK.start], codes: [], objets: [], roll: null, t0: Date.now(),
+          pen: 0, search: 0, trip: null, rest: null, bric: [], found: null};
+  for (const [op, arg] of BOOK.sections[BOOK.start].fx) {
+    if (op === "gagne" && !st.codes.includes(arg)) st.codes.push(arg);
+    if (op === "objet" && !st.objets.includes(arg)) st.objets.push(arg);
+  }
+  return st;
+}
+function partyState() { const h = {}; for (const k of BOOK.party) h[k] = heroState(heroOf(k)); return h; }
+function fields() {
+  return {at: S.at, step: S.step, lieu: S.lieu || null, t0: S.t0 || Date.now(), path: S.path, codes: S.codes, objets: S.objets, roll: S.roll || null,
+          pen: S.pen || 0, search: S.search || 0, die: S.die || 6, trip: S.trip || null, rest: S.rest || null, bric: S.bric || [], found: S.found || null,
+          spell: S.spell || null, buffs: S.buffs || null, hint: S.hint || null, way: S.way || null, fouilles: S.fouilles || [], prefix: S.prefix || [], heroes: S.heroes};
+}
+// Saved on this screen, and shared with the other screens of the same game code (when Firebase answers).
+function save() {
+  store(KEY, S);
+  if (MOI && window.groupWrite) window.groupWrite(MOI.code, fields());
+}
+function newGame() {
+  UNDO = []; store("livre-retour", UNDO);
+  MOI = {code: newCode()}; store(KEYME, MOI);
+  S = Object.assign(base(), {heroes: partyState()});
+  save(); connect(); render();
+}
+function connect() {
+  if (!MOI || !window.groupJoin) return;
+  window.groupJoin(MOI.code, S ? fields() : null, !!S).then(found => { if (found) window.groupListen(MOI.code); }).catch(e => console.warn(e));
+}
+function newCode() {
+  const w = ["LUNE", "CENDRE", "CHAINE", "CIERGE", "FIEL", "ROUILLE", "OSSELET", "SUIE"];
+  return w[Math.floor(Math.random() * w.length)] + "-" + (10 + Math.floor(Math.random() * 90));
+}
+async function firebaseReady() {
+  for (let i = 0; i < 40 && !window.groupJoin && !window.FB_ERROR; i++) await new Promise(r => setTimeout(r, 250));  // login: up to 10 s
+  if (window.groupJoin) return true;
+  const why = window.FB_ERROR || (location.protocol === "file:" ? "page ouverte comme un fichier (file://)" : "pas de réponse de Firebase");
+  alert("Pas de connexion à Firebase : le jeu en groupe est impossible pour l'instant.\n\nCause : " + why);
+  return false;
+}
+async function joinGame() {
+  const input = $("code"), code = (input.value || "").trim().toUpperCase();
+  if (!code) { input.focus(); return; }
+  if (!await firebaseReady()) return;
+  let found;
+  try { found = await window.groupJoin(code, null, false); }
+  catch (e) { alert("Firebase refuse la partie.\n\nCause : " + (e.code || e.message)); return; }
+  if (!found) { alert("Aucune partie « " + code + " »."); return; }
+  MOI = {code: code}; store(KEYME, MOI); store(KEY, null);
+  S = null; window.groupListen(code); render();
+}
+window.onLogin = connect;
+window.onGroup = function (g) {
+  if (!MOI) return;
+  if (!g || !g.at) { if (S) window.groupWrite(MOI.code, fields()); return; }  // not on Firebase yet: this screen's game
+  for (const k of ["codes", "objets", "path", "bric", "fouilles"]) g[k] = g[k] || [];
+  g.heroes = g.heroes || {}; g.members = g.members || {};
+  for (const k of BOOK.party) if (!g.heroes[k]) g.heroes[k] = heroState(heroOf(k));
+  S = g; store(KEY, g);
+  render(); doHash();
+};
+// A link from a site page: livre.html#do=<place>:go (go there) or #do=<place>:<n> (action n of the place).
+function doHash() {
+  const m = location.hash.match(/^#do=([\w-]+):(\w+)$/);
+  if (!m || !S) return;
+  history.replaceState(null, "", location.pathname);
+  const [, id, what] = m, sec = BOOK.sections[id];
+  if (!sec || !sec.place || !ok(sec.vis)) return;
+  const free = S.at.startsWith("carte") || (BOOK.sections[S.at] || {}).place;
+  if (S.at !== id) {
+    if (!free) { alert("Vous êtes en pleine scène : finissez-la d'abord."); return; }
+    go(sec.opens ? "carte:" + sec.opens : id);
+    if (what === "go" || sec.opens) return;
+  }
+  if (what === "fouiller") return fouiller();
+  const i = Number(what), c = sec.ch[i];
+  if (what === "go" || !c || !ok(c.c, true) || S.path.includes(c.to)) return;
+  c.stat ? test(i) : choose(i);
+}
+window.addEventListener("hashchange", doHash);
+// The game clock: the session's length from the start of this game (or of the group), minus the searches.
+function clockEnd(st) {
+  const len = BOOK.seance.minutes * 60000, now = Date.now();
+  return (st.t0 || now) + len - (st.pen || 0) * 60000;
+}
+function fmt(ms) {
+  const t = Math.max(0, Math.ceil(ms / 1000)), p = n => String(n).padStart(2, "0");
+  return Math.floor(t / 3600) + ":" + p(Math.floor(t % 3600 / 60)) + ":" + p(t % 60);
+}
+// Going back: before each action, a copy of the game is kept (the last 30, on this screen). « Revenir en arrière »
+// puts the game back as it was, for every screen of the game.
+var UNDO = load("livre-retour") || [];
+var SNAP_LOCK = false;
+function snap() {
+  if (!S || SNAP_LOCK) return;  // one copy per click: the actions an action triggers do not count
+  SNAP_LOCK = true; setTimeout(() => { SNAP_LOCK = false; }, 0);
+  const {members, vu, ...rest} = S, copy = JSON.stringify(rest);
+  if (UNDO[UNDO.length - 1] !== copy) { UNDO.push(copy); if (UNDO.length > 30) UNDO.shift(); store("livre-retour", UNDO); }
+}
+function undo() {
+  if (!UNDO.length) return;
+  const back = JSON.parse(UNDO.pop()); store("livre-retour", UNDO);
+  S = Object.assign(back, {members: S.members}); S.roll = null; LAST_AT = null;
+  save(); render();
+}
+function fouiller() {
+  snap();
+  const id = S.at, d = die(4, false);  // a search takes 1d4 minutes of the clock
+  if ((S.fouilles || []).includes(id)) return;  // a place is searched once
+  S.fouilles = [...(S.fouilles || []), id];
+  S.pen = (S.pen || 0) + d; S.search = d; S.die = 4;
+  go(BOOK.sections["fouille-" + id] ? "fouille-" + id : "fouille-rien");
+}
+setInterval(() => {
+  if (!S || !S.at) return;
+  const c = document.getElementById("clock"); if (c) c.textContent = "⏳ " + fmt(clockEnd(S) - Date.now());
+  const sec = BOOK.sections[S.at] || {};
+  if (clockEnd(S) <= Date.now() && BOOK.sections.minuit && !sec.end) go("minuit");  // out of time before an ending: lost
+}, 1000);
+// A scene with only one way on (a plain choice to another scene, no test, no spell or object to use there) is shown
+// on the same page as the next one: the page goes on below.
+function onlyNext(id) {
+  const sec = BOOK.sections[id];
+  if (!sec || sec.place || sec.end || sec.fight || (sec.sorts || []).length || (sec.extra || []).length) return null;
+  const vis = sec.ch.filter(c => ok(c.c, true));
+  if (vis.length !== 1 || vis[0].stat || vis[0].so || /^(lieu|carte)/.test(vis[0].to)) return null;
+  const next = BOOK.sections[vis[0].to];
+  return next && !next.place && !(S.prefix || []).some(p => p.id === vis[0].to) && vis[0].to !== id ? vis[0] : null;
+}
+function go(id, keep) {
+  snap();
+  if (!keep) S.prefix = [];
+  if (id === "lieu") id = S.lieu || BOOK.start;
+  if (id.startsWith("carte:")) {  // entering a plan: the scene of the place that opens it, if any (« ! scene »)
+    const door = Object.values(BOOK.sections).find(s => s.opens === id.slice(6) && s.scene && ok(s.scene.c, true));
+    if (door && !S.at.startsWith("carte:" + id.slice(6)) && S.at !== door.scene.to && (BOOK.sections[S.lieu] || {}).map !== id.slice(6)) id = door.scene.to;
+  }
+  const dest = BOOK.sections[id] || {};
+  S.trip = null; S.rest = null; S.spell = null; S.buffs = null;
+  if (dest.place && !dest.opens) {  // a trip to another place: its time comes off the clock
+    const t = travel(id);
+    if (t.min && KILA_NEXT) {  // once in the story: Kila carries the whole party, 20 times faster
+      Object.assign(t, {min: Math.max(1, Math.round(t.min / 20)), kila: true});
+      if (!S.codes.includes("KILA-FATIGUEE")) S.codes.push("KILA-FATIGUEE");
+    }
+    KILA_NEXT = false;
+    if (t.min) { S.pen = (S.pen || 0) + t.min; S.trip = t; }
+  }
+  S.at = id; S.roll = null;
+  if (!id.startsWith("carte")) {
+    const sec = BOOK.sections[id], all = present();
+    S.path.push(id);
+    if (sec.place) S.lieu = id;
+    if (S.way === id) S.way = null;
+    for (const [op, arg] of sec.fx) {
+      if (op === "gagne" && !S.codes.includes(arg)) S.codes.push(arg);
+      if (op === "perd") S.codes = S.codes.filter(c => c !== arg);
+      if (op === "objet" && !S.objets.includes(arg)) S.objets.push(arg);
+      if (op === "retire") S.objets = S.objets.filter(o => o !== arg);
+      if (op === "ici") S.lieu = arg;
+      if (op === "temps") {  // « ! temps d6 »: a die of minutes; « ! temps 10 »: exactly 10 minutes
+        const dn = String(arg).match(/^d(\d+)/), n = dn ? parseInt(dn[1], 10) : 0, d = dn ? die(n, false) : parseInt(arg, 10) || 6;
+        S.pen = (S.pen || 0) + d; S.search = d; S.die = n;
+      }
+      if (op === "guerit" && hs(arg)) { hs(arg).bl = 0; hs(arg).so = 0; }  // « ! guerit aldaron »: wounds and spells of one hero
+      if (op === "soin") {  // « ! soin d12 »: heals the most wounded hero
+        const who = all.slice().sort((a, b) => hs(b).bl - hs(a).bl)[0], n = die(parseInt(arg.slice(1), 10) || 6), before = hs(who).bl;
+        hs(who).bl = Math.max(0, before - n);
+        S.spell = {at: id, t: `✨ ${heroOf(who).name} : ${before - hs(who).bl} blessure(s) en moins (d${parseInt(arg.slice(1), 10) || 6} = ${n}).`};
+      }
+      for (const k of all) {  // in a group, the whole group takes the hit, or the rest
+        if (op === "bl") hs(k).bl = Math.max(0, hs(k).bl + arg);
+        if (op === "so") hs(k).so = Math.max(0, hs(k).so + arg);
+        if (op === "repos") hs(k).so = 0;
+      }
+    }
+    if (id === "fouille-rien") {  // nothing useful: a useless object at random, never twice the same
+      const left = (BOOK.bric || []).filter(b => !(S.bric || []).includes(b));
+      S.found = left.length ? left[Math.floor(Math.random() * left.length)] : null;
+      if (S.found) S.bric = [...(S.bric || []), S.found];
+    }
+    S.hint = null;
+    const vis = (sec.fx || []).find(f => f[0] === "vision");
+    // The search behind a vision or a hint can take a few seconds: the page is shown first, the text comes just after.
+    if (vis) S.hint = {at: id, t: "— Je vois…", after: true, pending: "vision:" + vis[1]};
+    if (sec.hint) {  // half of the places made from the maps: a small hint, of lore or of what to do next
+      const lore = BOOK.lore || [];
+      S.hint = Math.random() < .5 && lore.length
+        ? {at: id, t: "💡 Ici, quelqu'un vous glisse, à mi-voix : « " + lore[Math.floor(Math.random() * lore.length)] + " »"}
+        : {at: id, t: "💡 En passant ici, une idée vous vient…", pending: "hint"};
+    }
+    if (S.hint && S.hint.pending) setTimeout(fillHint, 60);
+    if (sec.step) {
+      S.step = id;
+      for (const k of all) { hs(k).stepbl = Math.min(hs(k).bl, BOOK.blmax - 1); hs(k).stepso = hs(k).so; }
+    }
+  }
+  const only = !id.startsWith("carte") && onlyNext(id);
+  if (only) {  // keep this scene's text (and the choice) above, and go on
+    const sec = BOOK.sections[id];
+    S.prefix = [...(S.prefix || []), {id: id, t: sec.title, h: sec.blocks.filter(b => ok(b.c)).map(b => b.h).join(""), c: only.t,
+                                      extra: S.spell && S.spell.at === id ? S.spell.t : ""}];
+    return go(only.to, true);
+  }
+  save(); render();
+}
+function choose(i) {
+  const ch = BOOK.sections[S.at].ch[i];
+  // A choice that casts a spell (a hero named, « sort » or « coût » in the text): that spell is spent.
+  if (named(ch) && /sort|coût/i.test(ch.t)) {
+    const s = (BOOK.sections[S.at].sorts || []).find(x => x.h === named(ch) && x.to === ch.to);
+    if (s) spend(s.h, s.i);
+  }
+  // A spell: paid by the hero named in the choice, or by the standing hero with the most spell points left.
+  if (ch.so) hs(named(ch) || present().filter(k => !down(k)).sort((a, b) => hs(a).so - hs(b).so)[0] || present()[0]).so += ch.so;
+  go(ch.to);
+}
+function test(i) {
+  const ch = BOOK.sections[S.at].ch[i];
+  const who = named(ch) ? [named(ch)] : present().filter(k => !down(k));
+  if (who.length === 1) return roll(i, who[0]);
+  $("roll").innerHTML = "<p><b>Qui tente ?</b></p>" + who.map(k => `<button onclick="roll(${i}, '${k}')">${heroOf(k).name}
+    <small>${ch.stat} ${statOf(k, ch.stat)}</small></button>`).join(" ");
+}
+function roll(i, key) {
+  snap();
+  const ch = BOOK.sections[S.at].ch[i], h = heroOf(key);
+  if (ch.so) hs(key).so += ch.so;
+  // As on the Google Sheet: seuil épique = max(2, 20 − stat), légendaire = épique + 7,
+  // mythique = épique + 14. The stat counts the wounds, the spells (CHA) and the bonus of the choice.
+  // The d20 must be above the threshold.
+  const d = die(20), eff = h[ch.stat] + ch.mod - malusOf(key, ch.stat) + bonus(key, ch.stat);
+  const seuil = Math.max(2, 20 - eff) + (ch.extra || 0), level = ch.level || "épique";
+  const prev = S.roll && S.roll.at === S.at && S.roll.i === i ? S.roll.tried || [] : [];  // heroes who already failed
+  S.roll = {at: S.at, i: i, tried: [...prev, key], hero: key, stat: ch.stat, d: d, base: h[ch.stat], mod: ch.mod, bl: malus(key), seuil: seuil, level: level,
+            so: ch.stat === "CHA" ? hs(key).so : 0, load: ch.stat === "VIT" ? loadMalus() : 0, buff: bonus(key, ch.stat), total: eff, win: d > seuil, to: d > seuil ? ch.to : ch.ko};
+  if (ch.force) {  // always a success; each point of the d20 under the threshold costs a minute
+    const lost = Math.max(0, seuil - d);
+    S.pen = (S.pen || 0) + lost;
+    Object.assign(S.roll, {force: true, seuil: seuil, lost: lost, win: true, to: ch.to});
+  }
+  save(); render();
+}
+function rollView(r) {
+  if (r.force) {
+    const t = `🎲 ${heroOf(r.hero).name} : d20 = <b>${r.d}</b>, seuil ${r.level || "épique"} ${r.seuil} (${r.stat}) : réussite` +
+      (r.lost ? `, mais il vous faut <b>${r.lost} minute${r.lost > 1 ? "s" : ""}</b>.` : ", du premier coup !");
+    return `<p class="roll ${r.lost ? "lose" : "win"}">${t}</p><button class="go" onclick="go('${r.to}')">Continuer</button>`;
+  }
+  let why = `${r.stat} ${r.base}`;
+  if (r.mod) why += (r.mod > 0 ? " + " : " − ") + Math.abs(r.mod);
+  if (r.bl) why += " − " + r.bl + " (blessures)";
+  if (r.so) why += " − " + r.so + " (sorts)";
+  if (r.load) why += " − " + r.load + " (charge)";
+  if (r.buff) why += " + " + r.buff + " (sort de combat)";
+  const lv = r.level || "épique";
+  let t = `🎲 ${heroOf(r.hero).name} : d20 = <b>${r.d}</b>, seuil ${lv} <b>${r.seuil}</b> <small>(${why})</small> : ` +
+    (r.win ? "réussite !" : "échec.");
+  // After a failure, each other hero can try in turn (not for a choice that names one hero).
+  const ch = (BOOK.sections[r.at] || {ch: []}).ch[r.i];
+  const others = !r.win && ch && !named(ch) ? present().filter(k => !down(k) && !(r.tried || []).includes(k)) : [];
+  const again = others.map(k => `<button onclick="roll(${r.i}, '${k}')">${heroOf(k).name} tente à son tour
+    <small>${r.stat} ${statOf(k, r.stat)}</small></button>`).join(" ");
+  return `<p class="roll ${r.win ? "win" : "lose"}">${t}</p>` + (again ? `<p>${again}</p>` : "") +
+    `<button class="go" onclick="go('${r.to}')">${again ? "Accepter l'échec" : "Continuer"}</button>`;
+}
+// Leave this game on this screen (the other screens go on), back to the home page.
+function restart() {
+  if (!confirm("Quitter cette partie sur cet écran ? Les autres écrans continuent. Vous pourrez la reprendre avec son code : " + MOI.code)) return;
+  MOI = null; S = null; store(KEYME, null); store(KEY, null); render();
+}
+function restartGroup() {
+  UNDO = []; store("livre-retour", UNDO);
+  if (!confirm("Recommencer l'aventure depuis le début, pour tous les écrans de cette partie ?")) return;
+  Object.assign(S, base(), {heroes: partyState()});
+  save(); render();
+}
+function revive() {
+  for (const k of present()) { hs(k).bl = hs(k).stepbl; hs(k).so = hs(k).stepso; }
+  S.at = S.step; S.roll = null; save(); render();
+}
+// A rest, at any time: all wounds and spells of the hero (of the whole group) are recovered, for 20 minutes.
+// The spells of the player's hero, at the bottom of every page. A « ! sort » of the section says where a spell is
+// useful; a healing spell always heals; elsewhere, the spell costs its points and nothing useful happens.
+// The spells of one hero, under the hero's table. A « ! sort » of the section says where a spell is useful;
+// a healing spell always heals; a fight spell gives a bonus in a fight; elsewhere, a funny outcome.
+function heroSpells(k) {
+  const h = heroOf(k);
+  if (!(h.spells || []).length || down(k)) return "";
+  return fold("d-sorts-" + k, "✨ Sorts", '<p class="hero-spells">' + h.spells.map(([text, cost, need, what], i) =>
+    spent(k, i) ? `<button class="small" disabled>${text.split(" (")[0]} <small>(déjà utilisé)</small></button>`
+    : need && !S.codes.includes(need)  // an object stolen at the fête: not before it is back
+      ? `<button class="small" disabled title="Il vous manque ${what}.">${text.split(" (")[0]} <small>(il manque ${what})</small></button>`
+      : `<button class="small" onclick="castSpell('${k}', ${i})">${text.split(" (")[0]}${cost ? ` <small>🔷 ${cost}</small>` : ""}</button>`).join("") + "</p>");
+}
+// A spell used with success is spent: code word SORT-<HERO>-<n>, hidden from the bar.
+function spent(k, i) { return S.codes.includes(`SORT-${k.toUpperCase()}-${i}`); }
+function spend(k, i) { const c = `SORT-${k.toUpperCase()}-${i}`; if (!S.codes.includes(c)) S.codes.push(c); }
+function castSpell(k, i) {
+  snap();
+  const h = heroOf(k), [text, cost] = h.spells[i], sec = BOOK.sections[S.at] || {}, short = text.split(" (")[0];
+  if (spent(k, i)) return;
+  const use = (sec.sorts || []).find(s => s.h === k && s.i === i && ok(s.c));
+  const heal = /^(soin|rend)/i.test(text);
+  if (!use && !heal && sec.ch.some(c => ok(c.c, true) && (c.c || "").toLowerCase().split(/\s+/).includes(k) && /sort/i.test(c.t))) {
+    alert("Un sort de " + h.name + " est déjà proposé dans les choix, plus haut."); return;
+  }
+  const fight = sec.fight && (BOOK.fightSpells || {})[k + ":" + i];
+  if (!use && fight && S.buffs && S.buffs.at === S.at && S.buffs.list.some(b => b.k === k && b.why === fight[2])) {
+    alert(`${h.name} a déjà lancé ce sort pendant ce combat.`); return;
+  }
+  hs(k).so += cost;
+  if (use) { spend(k, i); return go(use.to); }
+  if (fight) {  // in a fight: a bonus until the end of the scene
+    const [stat, n, why] = fight;
+    if (!S.buffs || S.buffs.at !== S.at) S.buffs = {at: S.at, list: []};
+    S.buffs.list.push({k: k, stat: stat, n: n, why: why}); spend(k, i);
+    S.spell = {at: S.at, t: `✨ ${h.name} lance « ${short} » : +${n} ${stat} pour ce combat.`};
+    return save(), render();
+  }
+  if (heal) {
+    const who = present().slice().sort((a, b) => hs(b).bl - hs(a).bl)[0];
+    const dn = text.match(/d(\d+)/), pv = text.match(/(\d+) PV/), n = dn ? die(+dn[1]) : pv ? +pv[1] : 1;
+    const before = hs(who).bl; hs(who).bl = Math.max(0, before - n);
+    if (before > hs(who).bl) spend(k, i);
+    S.spell = {at: S.at, t: `✨ ${h.name} lance « ${short} » sur ${heroOf(who).name} : ${before - hs(who).bl} blessure(s) en moins.`};
+  } else {
+    const funny = (BOOK.comic || {})[k + ":" + i] || [];  // useless here: a funny outcome, the situation stays
+    S.spell = {at: S.at, t: `✨ ${h.name} lance « ${short} ». ` +
+      (funny.length ? funny[Math.floor(Math.random() * funny.length)].replace(/^<p>|<\/p>$/g, "") : "Rien d'utile ne se passe ici.") +
+      (Math.random() < .5 ? " " + luck(k, cost) : "")};
+  }
+  save(); render();
+}
+// Half of the time, a spell cast where it is useless still helps a little: time, a wound, the spell points, or a hint.
+function luck(k, cost) {
+  const h = heroOf(k), kinds = ["temps", "hint"];
+  const hurt = present().filter(x => hs(x).bl > 0).sort((a, b) => hs(b).bl - hs(a).bl)[0];
+  if (hurt) kinds.push("soin");
+  if (cost) kinds.push("sort");
+  const kind = kinds[Math.floor(Math.random() * kinds.length)];
+  if (kind === "temps") { const n = Math.min(5, S.pen || 0) || 0; S.pen = (S.pen || 0) - n;
+    return n ? `<b>Par chance</b>, dans le désordre, vous apercevez un raccourci : vous gagnez ${n} minutes.` : luckHint(); }
+  if (kind === "soin") { const before = hs(hurt).bl; hs(hurt).bl = Math.max(0, before - 2);
+    return `<b>Par chance</b>, un éclat de la magie réchauffe ${heroOf(hurt).name} : ${before - hs(hurt).bl} blessure(s) en moins.`; }
+  if (kind === "sort") { hs(k).so = Math.max(0, hs(k).so - cost);
+    return `<b>Par chance</b>, la magie revient aussitôt à ${h.name} : le sort ne lui a rien coûté.`; }
+  return luckHint();
+}
+// Ali's visions (« ! vision faire|aller|aide »): the next steps of the way found by the search, told as a vision.
+function stepText([from, step, to]) {
+  const secs = BOOK.sections, f = secs[from] || {}, [kind, a, b] = step.split(":"), at = f.place ? ` à « ${f.title} »` : "";
+  if (kind === "ch") return /^(carte|lieu)/.test(f.ch[+a].to) ? `vous, en route vers « ${(secs[to] || {}).title} »` : `vous${at}, qui choisissez : « ${f.ch[+a].t.replace(/[.!]$/, "")} »`;
+  if (kind === "obj") return `vous${at}, qui sortez de vos sacs : ${step.slice(4)}`;
+  if (kind === "sort") return `${heroOf(a).name}${at}, qui lance « ${heroOf(a).spells[+b][0].split(/ \(|, s'il|, durée/)[0]} »`;
+  if (kind === "gem") return `${BOOK.gems[a][1].toLowerCase()} qui s'allume${at}`;
+  if (kind === "fouille") return `vous, qui fouillez « ${f.title} »`;
+  return `vous, en route vers « ${(secs[to] || {}).title} »`;
+}
+function vision(kind) {
+  bestStep();
+  const steps = (BEST.steps || []).filter(s => s[0] !== S.at), secs = BOOK.sections;
+  const moving = s => /^(map|place)/.test(s[1]) || (s[1].startsWith("ch:") && /^(carte|lieu)/.test((secs[s[0]].ch[+s[1].slice(3)] || {}).to || ""));
+  let pick = null;
+  if (kind === "faire") pick = steps.find(s => !moving(s));
+  if (kind === "aller") { const p = steps.find(s => secs[s[2]] && secs[s[2]].place && s[2] !== S.lieu); if (p) return `— Je vois… un lieu : « ${secs[p[2]].title} ». C'est là que vous devez aller.`; }
+  if (kind === "aide") pick = steps.find(s => /^(obj|sort|gem)/.test(s[1]));
+  return pick ? `— Je vois… ${stepText(pick)}.` : "— Je ne vois rien de clair. Peut-être n'y a-t-il plus rien à faire, sinon avancer.";
+}
+// « Où aller ? »: 15 minutes of the clock to think together, and the next place on the way to the end.
+function askWay() {
+  snap();
+  bestStep();
+  const secs = BOOK.sections, p = (BEST.steps || []).find(s => secs[s[2]] && secs[s[2]].place && s[2] !== S.lieu);
+  S.pen = (S.pen || 0) + 15;
+  S.way = p ? p[2] : null;  // the suggested place: in green on the maps until the heroes get there
+  S.spell = {at: S.at, t: p ? `🧭 Vous prenez un quart d'heure pour faire le point, tous ensemble. Il faudrait aller à <span class="way">« ${secs[p[2]].title} »</span>.`
+    : (BEST.steps || []).length ? "🧭 Vous prenez un quart d'heure pour faire le point : la suite est ici, pas ailleurs."
+    : "🧭 Vous prenez un quart d'heure pour faire le point, sans rien trouver de clair."};
+  save(); render();
+}
+function fillHint() {
+  const h = S && S.hint;
+  if (!h || !h.pending || h.at !== S.at) return;
+  h.t = h.pending === "hint" ? luckHint(x => "💡 En passant ici, une idée vous vient : " + x) : vision(h.pending.split(":")[1]);
+  delete h.pending; save(); render();
+}
+function luckHint(say) {
+  const step = bestStep(), secs = BOOK.sections, sec = secs[S.at] || {};
+  say = say || (t => `<b>Par chance</b>, en retombant, la magie vous laisse un pressentiment : ${t}`);
+  if (!step) return say("vous n'êtes pas sur le bon chemin, mais il n'est pas trop tard.");
+  const [kind, a, b] = step.split(":");
+  if (kind === "ch" && !/^(carte|lieu)/.test(sec.ch[+a].to)) return say(`et si vous choisissiez : « ${sec.ch[+a].t} » ?`);
+  if (kind === "obj") return say(`vous pensez soudain à un objet de vos sacs : ${step.slice(4)}.`);
+  if (kind === "gem") return say(`${BOOK.gems[a][1].toLowerCase()} frémit dans son sac.`);
+  if (kind === "sort") return say(`un sort de ${heroOf(a).name} servirait ici : « ${heroOf(a).spells[+b][0].split(" (")[0]} ».`);
+  if (kind === "fouille") return say("il y a sûrement quelque chose à trouver ici, en fouillant.");
+  // Somewhere else: the next place on the way.
+  const next = (BEST.order || []).find(s => secs[s] && secs[s].place && s !== S.at);
+  return say(next ? `vous pensez soudain à un lieu : ${secs[next].title}.` : "il est temps d'aller ailleurs.");
+}
+function rest() {
+  snap();
+  if (!confirm("Vous reposer ? Vous récupérez vos blessures et vos sorts, mais cela prend 20 minutes.")) return;
+  S.pen = (S.pen || 0) + 20;
+  for (const k of present()) { hs(k).bl = 0; hs(k).so = 0; }
+  S.rest = S.at; S.roll = null;
+  save(); render();
+}
+function companions() {
+  const box = $("friends"); if (!box || !S || !MOI) return;
+  const n = Object.keys(S.members || {}).length;
+  box.innerHTML = `<h3>Partie ${MOI.code}</h3><p>Pour suivre la même aventure sur un autre écran, ouvrez le jeu et entrez ce code : ` +
+    `tous les écrans avancent ensemble.${n > 1 ? ` ${n} écrans connectés.` : ""}</p>`;
+}
+function home() {
+  return `<h1>${BOOK.title}</h1>${BOOK.intro}<h2>Vos héros</h2><div class="heroes">` +
+    BOOK.party.map(heroOf).map(h => `<div class="hero"><b>${h.title}</b>
+      <small>DEX ${h.DEX} · VIT ${h.VIT} · CHA ${h.CHA}${h.bl ? " · 🩸 " + h.bl + " blessures" : ""}${h.so ? " · 🔷 " + h.so + " sorts" : ""}</small></div>`).join("") + "</div>" +
+    `<div class="modes"><button class="go" onclick="newGame()">Commencer l'aventure<small>${BOOK.party.map(k => heroOf(k).name).join(", ").replace(/, ([^,]*)$/, " et $1")}, ensemble.</small></button>
+    <div class="join"><input id="code" placeholder="Code d'une partie" autocapitalize="characters">
+      <button onclick="joinGame()">Rejoindre une partie</button></div></div>` +
+    '<p class="tools"><span id="net"></span></p>';
+}
+function stateBar() {
+  return `<div class="state">${DEBUG ? "🐞 <b>debug</b> · " : ""}<span id="clock" title="Temps avant la nuit de l'Index">⏳ ${fmt(clockEnd(S) - Date.now())}</span>` +
+    (S.pen ? ` <small>(−${S.pen} min : voyages, fouilles, repos)</small>` : "") +
+    "</div>";
+}
+// The heroes, one small table each: wounds, magic (spell points used), and their stats as they are now.
+function partyView() {
+  const spells = !S.at.startsWith("carte") && !(BOOK.sections[S.at] || {}).end;
+  return `<div class="party" style="grid-template-columns: repeat(${present().length}, minmax(0, 1fr))">` + present().map(k => { const h = heroOf(k), m = malus(k), so = hs(k).so;
+    return `<div class="hero-box"><table class="${down(k) ? "down" : ""}"><caption>${h.name}${down(k) ? " 💀" : ""}</caption>
+      <tr><th title="Blessures">🩸<span class="lbl"> Blessures</span></th><td>${hs(k).bl}/${BOOK.blmax}${m ? ` <small>(−${m})</small>` : ""}</td></tr>
+      <tr><th title="Magie : points de sort utilisés">🔷<span class="lbl"> Magie</span></th><td class="so">${so}${so ? ` <small>(CHA −${so})</small>` : ""}</td></tr>
+      <tr><th title="Poids : la part du sac que porte ce héros, le tiers du total (−1 VIT par 5 kg)">⚖️<span class="lbl"> Poids</span></th><td>${String(Math.round(heroKg() * 10) / 10).replace(".", ",")} kg${loadMalus() ? ` <small>(VIT −${loadMalus()})</small>` : ""}</td></tr>
+      ${["DEX", "VIT", "CHA"].map(s => `<tr><th>${s}</th><td>${statOf(k, s)}</td></tr>`).join("")}</table>` +
+      (spells ? heroSpells(k) : "") + "</div>"; }).join("") + "</div>";
+}
+// A list that stays open or closed from one page to the next.
+var OPEN = {};
+function fold(id, summary, body) {
+  return `<details class="spells" id="${id}" ${OPEN[id] ? "open" : ""} ontoggle="OPEN[this.id] = this.open"><summary>${summary}</summary>${body}</details>`;
+}
+// The gems of Wayland the heroes carry: each power once in the story, where a « ! pierre » line of the section says.
+function gemsView(sec) {
+  const have = Object.entries(BOOK.gems).filter(([g, v]) => S.codes.includes("PIERRE-" + v[0]));
+  const emerald = S.codes.includes("PIERRE-EMERAUDE");
+  if (!have.length && !emerald) return "";
+  return fold("d-pierres", "💎 Les pierres de Wayland", "<p>" + have.map(([g, [code, name, power]]) =>
+    S.codes.includes("POUVOIR-" + code) ? `<button class="small" disabled>${name} <small>(pouvoir déjà utilisé)</small></button>`
+      : `<button class="small" onclick="useGem('${g}')">${name} : ${power}</button>`).join(" ") +
+    (emerald ? ` <button class="small" disabled title="L'émeraude lie le présent au futur.">L'émeraude <small>(${S.codes.includes("POUVOIR-EMERAUDE") ? "pouvoir déjà utilisé" : "seul un devin sait y lire l'avenir"})</small></button>` : "") + "</p>");
+}
+function useGem(g) {
+  const sec = BOOK.sections[S.at] || {}, [code, name] = BOOK.gems[g];
+  const use = (sec.extra || []).find(x => x.kind === "pierre" && x.g === g && ok(x.c, true));
+  if (use) return go(use.to);
+  S.spell = {at: S.at, t: `💎 ${name} brille un instant, puis s'éteint. Il n'y a rien à lier ici. Son pouvoir ne servira qu'une fois : gardez-le pour le bon moment.`};
+  save(); render();
+}
+// An object, used here: where a « ! utilise » line of the section says, it leads on; elsewhere, nothing happens.
+function useObject(i) {
+  snap();
+  const name = S.objets[i], sec = BOOK.sections[S.at] || {};
+  const use = (sec.extra || []).find(x => x.kind === "objet" && x.obj === name && ok(x.c, true));
+  if (use) return go(use.to);
+  S.spell = {at: S.at, t: `✋ Vous sortez : ${name}. Il n'y a rien à en faire ici.`};
+  save(); render();
+}
+// The code words (what the heroes know, where they have been), at the bottom of the page.
+function codesView() {
+  const codes = S.codes.filter(c => !/^(OBJ|SORT)-/.test(c));
+  return codes.length ? fold("d-codes", `🔑 Mots-clés (${codes.length})`, `<p class="codes">${codes.join(", ")}</p>`) : "";
+}
+function objectsView() {
+  const objets = S.objets || [], bric = S.bric || [];
+  if (!objets.length && !bric.length) return "";
+  const kg = n => String(Math.round(n * 100) / 100).replace(".", ",") + " kg", w = BOOK.weights || {}, lm = loadMalus();
+  return fold("d-objets", `🎒 Objets (${objets.length + bric.length}) · ${kg(bagKg())}${lm ? ` · VIT −${lm}` : ""}`,
+    (objets.length ? '<ul class="objets">' + objets.map((o, i) => `<li><button class="small" onclick="useObject(${i})" title="Utiliser cet objet ici">✋ Utiliser</button> ` +
+      ((BOOK.notes || {})[o] ? `<details class="note"><summary>${o} <small>📜 relire</small></summary>${BOOK.notes[o]}</details>` : o) +
+      ` <small>${kg(w[o] ?? .1)}</small></li>`).join("") + "</ul>" : "") +
+    (bric.length ? `<p><b>🧦 Bricoles</b> <small>(elles ne servent à rien, mais elles pèsent)</small></p><ul class="bric">` + bric.map(o => `<li>${o} <small>${kg(w[o] ?? .2)}</small></li>`).join("") + "</ul>" : ""));
+}
+var SEL = null;
+function pickMark(id) { SEL = id; render(); }
+// Travel from the current place to place id: distance on the world map, and minutes of the clock.
+function travel(id, st) {
+  st = st || S;
+  const a = (BOOK.sections[st.lieu] || {}).w, b = (BOOK.sections[id] || {}).w, T = BOOK.travel;
+  if (!a || !b) return {km: 0, min: 0};
+  const km = Math.hypot(a[0] - b[0], a[1] - b[1]) * T.kmPerPx;
+  return {km: Math.round(km), min: km < 1 ? 0 : Math.max(1, Math.round(km / T.kmPerDay * T.minPerDay))};
+}
+function cost(id) { const t = travel(id); return t.min ? ` · 🚶 ${t.km} km, −${t.min} min` : ""; }
+function mapId(key) { return key === "region" || !key ? "carte" : "carte:" + key; }
+// Zoom on the maps: ＋ and − buttons; the zoom and the scroll of each map are kept from one page to the next.
+var ZOOMS = {}, MAPSCROLL = {};
+const ZOOM_STEPS = [1, 1.5, 2, 3, 4];
+function zoomMap(d) {
+  const key = S.at.split(":")[1] || "", box = $("map-scroll"), z = ZOOMS[key] || 1;
+  const nz = ZOOM_STEPS[Math.max(0, Math.min(ZOOM_STEPS.length - 1, ZOOM_STEPS.indexOf(z) + d))];
+  if (nz === z || !box) return;
+  // Keep the point in the middle of the view in the middle.
+  const cx = (box.scrollLeft + box.clientWidth / 2) / box.scrollWidth, cy = (box.scrollTop + box.clientHeight / 2) / box.scrollHeight;
+  ZOOMS[key] = nz; render();
+  const nb = $("map-scroll");
+  nb.scrollLeft = cx * nb.scrollWidth - nb.clientWidth / 2; nb.scrollTop = cy * nb.scrollHeight - nb.clientHeight / 2;
+  MAPSCROLL[key] = [nb.scrollLeft, nb.scrollTop];
+}
+function mapView() {
+  const key = S.at.split(":")[1] || "", here = BOOK.sections[S.lieu] || {};
+  const marks = Object.entries(BOOK.sections).filter(([id, s]) => s.place && (s.map || "") === key && ok(s.vis)).map(([id, s]) =>
+    `<button class="mark${S.lieu === id || (s.opens && s.opens === (here.map || "region")) ? " here" : ""}${s.up ? " up" : ""}${SEL === id ? " sel" : ""}"
+      style="left:${s.place[0]}%;top:${s.place[1]}%" title="${s.title}"
+      onclick="pickMark('${id}')"><span>${s.title}</span></button>`).join("");
+  // A tap on a place shows what it is (and a link to its page on the site), before deciding to go there.
+  // On the world map, the names are hidden (too many places) until a tap.
+  const sel = BOOK.sections[SEL] && (BOOK.sections[SEL].map || "") === key ? BOOK.sections[SEL] : null;
+  const about = sel ? (sel.blocks.find(b => ok(b.c) && !b.h.includes("portrait")) || {}).h || "" : "";
+  return `<h2>${BOOK.maps[key || "region"]}</h2><p>Où voulez-vous aller ? Touchez un lieu pour en savoir plus.</p>
+    <div class="map-tools"><button class="small" onclick="zoomMap(1)" title="Zoomer">＋</button><button class="small" onclick="zoomMap(-1)" title="Dézoomer">−</button>${(ZOOMS[key] || 1) > 1 ? ` <small>×${ZOOMS[key]}</small>` : ""}</div>
+    <div class="map-scroll" id="map-scroll" data-key="${key}" onscroll="MAPSCROLL[this.dataset.key] = [this.scrollLeft, this.scrollTop]">
+    <div class="map${key === "monde" ? " world" : ""}" style="width: ${(ZOOMS[key] || 1) * 100}%; max-width: none"><img src="carte-livre${key ? "-" + key : ""}.jpg" alt="Carte">${marks}</div></div>` +
+    (sel ? `<div class="about"><h3>📍 ${sel.title}</h3>${about}` +
+      (sel.page ? `<p><a href="${sel.page}">📖 En savoir plus sur ce lieu</a> <small>(sans y aller)</small></p>` : "") + "</div>" : "") +
+    '<div id="choices">' +
+    (sel ? `<button class="go" onclick="go('${sel.opens ? mapId(sel.opens) : SEL}')">${sel.opens ? "🗺 Entrer : " : "📍 Y aller : "}${sel.title}${sel.opens === "region" ? "" : cost(SEL)}</button>` : "") +
+    (sel && !sel.opens && travel(SEL).min > 1 && !S.codes.includes("KILA-FATIGUEE")
+      ? `<button onclick="goKila('${SEL}')">🐉 Sur le dos de Kila, en dragon Aldryx : ${sel.title}<small> · −${Math.max(1, Math.round(travel(SEL).min / 20))} min au lieu de −${travel(SEL).min}, une seule fois dans l'aventure</small></button>` : "") +
+    (key && key !== "monde" ? (() => {  // back to the plan around this one, or to the region
+      const up = (BOOK.mapBack || {})[key], parent = up && up !== "carte" && BOOK.maps[up];
+      return parent ? `<button class="tomap" onclick="go('carte:${up}')">🗺 Revenir au plan : ${parent}</button>`
+        : `<button class="tomap" onclick="go('carte')">🗺 Sortir (carte de la Marche Franche)</button>`; })() : "") +
+    (key !== "monde" ? `<button class="tomap" onclick="go('carte:monde')">🌍 Carte du Vieux Royaume</button>` : "") + "</div>";
+}
+// Debug mode: the shortest way from here to the good ending (§73), every test won, and the button to press, in green.
+// A search on (section, code words): the code words that no condition tests are dropped.
+var BEST = {};
+function okWith(cond, codes) {
+  return !cond || cond.split(/\s+/).every(w => {
+    if (!w) return true;
+    const count = w.match(/^#([\w-]+)([<>])(\d+)$/);
+    if (count) { let n = 0; for (const c of codes) if (c.startsWith(count[1].toUpperCase())) n++;
+                 return count[2] === "<" ? n < +count[3] : n > +count[3]; }
+    const neg = w[0] === "!", x = neg ? w.slice(1) : w;
+    const has = x.toUpperCase() === "PREMIERE" ? true : isHero(x) ? BOOK.party.includes(x.toLowerCase()) : codes.has(x.toUpperCase());
+    return neg ? !has : has;
+  });
+}
+// Steps to take on the way even if the end does not need them (code words): taking Ali's sač, buying sumac.
+const MUST = DEBUG ? ["SAC", "SUMAC"] : [];  // only for the debug mode: the hints and visions go straight to the end
+function bestStep() {
+  const goal = "73", secs = BOOK.sections;
+  if (!BEST.places) BEST.places = Object.keys(secs).filter(id => secs[id].place && !secs[id].opens && !/^(w-|p-|parler-)/.test(id));
+  // The code words still useful in a section (the others can no longer change anything): the state is (section, those).
+  const keyOf = (sid, codes) => {
+    const live = BOOK.live[sid.startsWith("carte") ? BEST.places[0] : sid] || [];
+    const kept = [...codes].filter(c => MUST.includes(c) || live.includes(c) || live.some(l => l.endsWith("*") && c.startsWith(l.slice(0, -1)))).sort();
+    return [sid + "|" + kept.join(","), new Set(kept)];
   };
-  tick(); setInterval(tick, 20000);
-})();</script></main>
-
-
+  const [here] = keyOf(S.at, S.codes);
+  if (BEST.path && BEST.path.has(here)) return BEST.path.get(here);  // still on the way found before
+  if (BEST.failed === here) return null;
+  const places = codes => BEST.places.filter(p => okWith(secs[p].vis, codes));
+  const enter = (to, codes) => {
+    const c = new Set(codes);
+    for (const [op, arg] of (secs[to] || {}).fx || []) { if (op === "gagne") c.add(arg); if (op === "perd") c.delete(arg); }
+    return c;
+  };
+  const next = (sid, codes) => {
+    const out = [];
+    if (sid.startsWith("carte")) { for (const p of places(codes)) out.push(["place:" + p, p]); return out; }
+    const sec = secs[sid];
+    sec.ch.forEach((c, i) => {
+      if (!okWith(c.c, codes) || (sec.place && S.path.includes(c.to) && !(secs[c.to] || {}).again)) return;
+      if (c.to === "lieu" || c.to.startsWith("carte")) places(codes).forEach(p => out.push(["ch:" + i, p]));
+      else out.push(["ch:" + i, c.to]);
+    });
+    for (const s of sec.sorts || []) {
+      const h = heroOf(s.h), need = h && h.spells[s.i] && h.spells[s.i][2];
+      if (BOOK.party.includes(s.h) && okWith(s.c, codes) && (!need || codes.has(need))) out.push([`sort:${s.h}:${s.i}`, s.to]);
+    }
+    for (const x of sec.extra || []) if (okWith(x.c, codes)) out.push([x.kind === "pierre" ? "gem:" + x.g : "obj:" + x.obj, x.to]);
+    if (sec.place && !sec.opens) {
+      if (secs["fouille-" + sid] && !(S.fouilles || []).includes(sid)) out.push(["fouille", "fouille-" + sid]);
+      for (const p of places(codes)) if (p !== sid) out.push(["map", p]);
+    }
+    return out;
+  };
+  // Distance of each section to the goal on the graph without conditions: it guides the search (weighted A*).
+  if (!BEST.dist) {
+    const back = {}, link = (from, to) => (back[to] = back[to] || []).push(from);
+    for (const [sid, sec] of Object.entries(secs)) {
+      const tos = [...sec.ch.flatMap(c => [c.to, c.ko || c.to]), ...(sec.sorts || []).map(s => s.to), ...(sec.extra || []).map(x => x.to)];
+      if (sec.place && !sec.opens) tos.push("fouille-" + sid, "carte");
+      for (const to of tos) (to === "lieu" || to.startsWith("carte") ? BEST.places : [to]).forEach(p => link(sid, p));
+    }
+    BEST.dist = {[goal]: 0};
+    for (let q = [goal]; q.length;) {
+      const nq = [];
+      for (const s of q) for (const f of back[s] || []) if (!(f in BEST.dist)) { BEST.dist[f] = BEST.dist[s] + 1; nq.push(f); }
+      q = nq;
+    }
+  }
+  const h = sid => sid.startsWith("carte") ? 1 : (BEST.dist[sid] ?? 999);
+  // Each node remembers its parent and the step that led to it, to rebuild the way. A small binary heap on g + 3 h.
+  const [k0, c0] = keyOf(S.at, S.codes);
+  const nodes = [{sid: S.at, codes: c0, key: k0, parent: -1, step: null, g: 0}], seen = new Set([k0]), heap = [0];
+  const f = i => nodes[i].g + 6 * h(nodes[i].sid);
+  const push = i => { heap.push(i); for (let j = heap.length - 1; j > 0;) { const p = (j - 1) >> 1; if (f(heap[p]) <= f(heap[j])) break; [heap[p], heap[j]] = [heap[j], heap[p]]; j = p; } };
+  const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last;
+    for (let j = 0;;) { const l = 2 * j + 1, r = l + 1; let m = j;
+      if (l < heap.length && f(heap[l]) < f(heap[m])) m = l; if (r < heap.length && f(heap[r]) < f(heap[m])) m = r;
+      if (m === j) break; [heap[m], heap[j]] = [heap[j], heap[m]]; j = m; } } return top; };
+  let found = -1;
+  const until = performance.now() + (DEBUG ? 6000 : 2500);  // never freeze the page longer than that
+  while (heap.length && nodes.length < 300000 && found < 0 && (nodes.length % 2000 || performance.now() < until)) {
+    const i = pop(), {sid, codes, g} = nodes[i];
+    if (sid === goal && MUST.every(c => codes.has(c))) { found = i; break; }
+    if (i > 0 && (secs[sid] || {}).end) continue;
+    for (const [step, to] of next(sid, codes)) {
+      if (!secs[to]) continue;
+      const [k, c] = keyOf(to, enter(to, codes));
+      if (seen.has(k)) continue;
+      seen.add(k); nodes.push({sid: to, codes: c, key: k, parent: i, step: step, g: g + 1}); push(nodes.length - 1);
+    }
+  }
+  BEST.n = nodes.length;
+  if (found < 0) { BEST.failed = here; BEST.path = null; return null; }
+  BEST.path = new Map(); BEST.order = []; BEST.steps = [];  // the way, from here to the goal: sections, and [from, step, to]
+  for (let n = found; nodes[n].parent >= 0; n = nodes[n].parent) {
+    BEST.path.set(nodes[nodes[n].parent].key, nodes[n].step); BEST.order.unshift(nodes[n].sid);
+    BEST.steps.unshift([nodes[nodes[n].parent].sid, nodes[n].step, nodes[n].sid]);
+  }
+  return BEST.path.get(here);
+}
+// The place « Où aller ? » suggested: its marker (or the city that opens its plan), and the way to the map, in green.
+function markWay() {
+  const way = S && S.way && BOOK.sections[S.way]; if (!way) return;
+  if (!S.at.startsWith("carte")) { const b = document.querySelector("#choices .tomap"); if (b) b.classList.add("way-btn"); return; }
+  const key = S.at.split(":")[1] || "", tmap = way.map || "";
+  const id = tmap === key ? S.way : Object.keys(BOOK.sections).find(i => BOOK.sections[i].place && BOOK.sections[i].opens === tmap && (BOOK.sections[i].map || "") === key);
+  const el = id ? document.querySelector(`[onclick="pickMark('${id}')"]`) : document.querySelector("#choices .tomap");
+  if (el) el.classList.add("way-btn");
+  if (id && SEL === id) { const g = document.querySelector("#choices .go"); if (g) g.classList.add("way-btn"); }
+}
+function markBest() {
+  const step = bestStep(); if (!step) return;
+  const q = s => document.querySelector(s);
+  const [kind, a, b] = step.split(":");
+  if (kind === "obj") {
+    const i = S.objets.indexOf(step.slice(4)), d = document.getElementById("d-objets");
+    if (d) d.open = true;
+    const el = q(`[onclick="useObject(${i})"]`);
+    if (el) { el.classList.add("best"); el.closest("li").classList.add("best"); }
+    return;
+  }
+  let el = null;
+  if (kind === "ch") el = q(`#choices [onclick="test(${a})"]`) || q(`#choices [onclick="choose(${a})"]`);
+  else if (kind === "fouille") el = q('[onclick="fouiller()"]');
+  else if (kind === "sort") { el = q(`[onclick="castSpell('${a}', ${b})"]`); const d = el && el.closest("details"); if (d) d.open = true; }
+  else if (kind === "gem") { el = q(`[onclick="useGem('${a}')"]`); const d = el && el.closest("details"); if (d) d.open = true; }
+  else if (kind === "map") el = q("#choices .tomap");
+  else if (kind === "place") {
+    const key = S.at.split(":")[1] || "", target = BOOK.sections[a], tmap = target.map || "";
+    let id = tmap === key ? a : Object.keys(BOOK.sections).find(i => BOOK.sections[i].place && BOOK.sections[i].opens === tmap && (BOOK.sections[i].map || "") === key);
+    el = id ? q(`[onclick="pickMark('${id}')"]`) : q("#choices .tomap");
+    if (id && SEL === id) { const g = q("#choices .go"); if (g) g.classList.add("best"); }
+  }
+  if (el) el.classList.add("best");
+}
+// A saved game can point to a scene that a newer version of the book removed: go back to its place (or the start).
+function repair() {
+  if (!S || !S.at) return;
+  if (!S.at.startsWith("carte") && !BOOK.sections[S.at]) { S.at = BOOK.sections[S.lieu] ? S.lieu : BOOK.start; S.roll = null; S.hint = null; }
+  if (S.step && !BOOK.sections[S.step]) S.step = S.at.startsWith("carte") ? BOOK.start : S.at;
+  if (S.hint && S.hint.pending) setTimeout(fillHint, 60);
+}
+function render() {
+  try { repair(); draw(); }
+  catch (e) {  // never a black page: the error, and a way out
+    $("game").innerHTML = `<div class="ko"><p><b>Une erreur empêche d'afficher la page.</b></p><p><small>${e && e.message}</small></p>
+      <button class="go" onclick="S && (S.at = S.lieu || BOOK.start, S.roll = null); render()">Revenir au dernier lieu</button>
+      <button onclick="localStorage.clear(); location.reload()">Effacer la partie sur cet écran</button></div>`;
+    console.error(e);
+  }
+}
+function draw() {
+  const main = $("game");
+  if (!MOI) { main.innerHTML = home(); return; }
+  if (!S) {
+    main.innerHTML = `<h2>Partie ${MOI.code}</h2><p>Connexion à la partie…</p>
+      <p class="tools"><span id="net"></span><button class="small" onclick="restart()">Quitter</button></p>`;
+    return;
+  }
+  if (S.at !== LAST_AT) { LAST_AT = S.at; window.scrollTo(0, 0); }
+  const onMap = S.at.startsWith("carte");
+  const sec = onMap ? {title: "La carte", blocks: [], ch: []} : BOOK.sections[S.at];
+  let out = stateBar();
+  if (onMap) out += mapView();
+  else if (S.prefix && S.prefix.length) out += S.prefix.map(p => `<h2>${/^\d+$/.test(p.id) ? `<span class="num">§${p.id}</span> ` : ""}${p.t}</h2>` +
+      (p.extra ? `<p class="roll">${p.extra}</p>` : "") + p.h + `<p class="next-step">→ ${p.c}</p>`).join("");
+  if (onMap) {} else out += sec.place ? `<h2>📍 ${sec.title}</h2>` + (sec.page ? `<p class="sitelink"><a href="${sec.page}">📖 La page de ce lieu</a></p>` : "")
+    : `<h2>${/^\d+$/.test(S.at) ? `<span class="num">§${S.at}</span> ` : ""}${sec.title}</h2>`;
+  if (S.spell && S.spell.at === S.at) out += `<p class="roll">${S.spell.t}</p>`;
+  if (S.hint && S.hint.at === S.at && !S.hint.after) out += `<p class="hint">${S.hint.t}</p>`;
+  if (S.rest === S.at) out += `<p class="roll win">😴 Vous vous reposez : 20 minutes. Blessures et sorts récupérés.</p>`;
+  if (S.trip && sec.place) out += S.trip.kila
+    ? `<p class="roll win">🐉 Kila prend la forme du dragon Aldryx, juste le temps de vous emporter tous sur son dos. ${S.trip.km} km en ${S.trip.min} minute${S.trip.min > 1 ? "s" : ""} ! ` +
+      "À l'arrivée, elle redevient petite fille, et s'endort d'un coup, roulée en boule. Elle ne pourra pas recommencer.</p>"
+    : `<p class="roll lose">🚶 Le voyage : ${S.trip.km} km, ${S.trip.min} minute${S.trip.min > 1 ? "s" : ""}.</p>`;
+  if ((S.at.startsWith("fouille-") || (sec.fx || []).some(f => f[0] === "temps")) && S.search)
+    out += `<p class="roll lose">${S.die === 0 ? "⏳" : `🎲 d${S.die || 6} = <b>${S.search}</b> :`} cela vous prend ${S.search} minute${S.search > 1 ? "s" : ""}.</p>`;
+  const blocks = sec.blocks.filter(b => ok(b.c)).map(b => b.h);
+  if (S.hint && S.hint.at === S.at && S.hint.after) blocks.splice(1, 0, `<p class="vision">${S.hint.t}</p>`);  // Ali's vision, after the first paragraph
+  out += blocks.join("");
+  if (S.at === "fouille-rien")
+    out += S.found ? `<p class="roll">🧦 Vous trouvez quand même : <b>${S.found}</b>. Cela ne sert à rien, mais vous ${/^une /i.test(S.found) ? "la" : "le"} gardez quand même, dans le doute.</p>`
+      : `<p class="roll">Pas même une vieille chaussette.</p>`;
+  if (present().every(down)) {
+    out += `<div class="ko"><p>Vous vous effondrez. Le monde devient noir…</p>
+      <p>Mais le destin n'en a pas fini avec vous. Vous reprenez connaissance un peu plus tôt, à la section ${S.step}.</p>
+      <button class="go" onclick="revive()">Reprendre</button></div>`;
+  } else if (sec.end) {
+    out += `<p class="end">— Fin —</p>`;
+  } else if (!onMap) {
+    const rolled = S.roll && S.roll.at === S.at;
+    out += '<div id="choices">' + sec.ch.map((c, i) => !ok(c.c, true) ? ""
+      : sec.place && S.path.includes(c.to) && !(BOOK.sections[c.to] || {}).again ? `<button disabled>✓ ${c.t}</button>`
+      : c.stat ? `<button onclick="test(${i})"${rolled ? " disabled" : ""}>${c.t} <small>🎲 ${c.stat}${c.mod ? (c.mod > 0 ? "+" : "") + c.mod : ""} · ${c.level || "épique"}${c.force ? " · réussite sûre, −1 min par point sous le seuil" : ""}</small></button>`
+      : `<button onclick="choose(${i})"${rolled ? " disabled" : ""}>${c.t}${(BOOK.sections[c.to] || {}).place ? `<small>${cost(c.to)}</small>` : ""}</button>`).join("") +
+      (sec.place && !sec.opens ? ((S.fouilles || []).includes(S.at) ? `<button class="search" disabled>✓ Fouillé</button>`
+        : `<button class="search" onclick="fouiller()">🔍 Fouiller <small>🎲 −1d4 min</small></button>`) : "") +
+      (sec.place ? `<button class="tomap" onclick="go('${mapId(sec.map)}')">🗺 Aller ailleurs (${sec.map === "monde" ? "carte du Vieux Royaume" : sec.map ? "plan" : "carte"})</button>` : "") +
+      `</div><div id="roll">${rolled ? rollView(S.roll) : ""}</div>`;
+  }
+  out += partyView() + (onMap || sec.end ? "" : gemsView(sec)) + objectsView();
+  out += `<p class="rest-line">` +
+    (UNDO.length ? `<button class="small" onclick="undo()" title="Remettre l'aventure comme elle était avant votre dernière action.">↩ Revenir en arrière</button> ` : "") +
+    (!sec.end && S.rest !== S.at ? `<button class="small" onclick="rest()" title="Vous vous reposez : toutes vos blessures guérissent et vos sorts reviennent (🩸 et 🔷 à 0). Cela prend 20 minutes du chronomètre. Tous les héros se reposent.">😴 Se reposer (−20 min)</button> ` : "") +
+    (!sec.end ? `<button class="small" onclick="askWay()" title="Vous prenez le temps de réfléchir ensemble : le prochain lieu où aller. Cela prend 15 minutes du chronomètre.">🧭 Où aller ? (−15 min)</button>` : "") + "</p>";
+  out += codesView();
+  const src = musicSrc();
+  if (src) {
+    const t = BOOK.musicTitles[src.split("/").pop().replace(".mp3", "")] || src;
+    out += `<p class="music-line"><button class="small" onclick="toggleMusic()">${MUSIC_ON ? "♪ Couper la musique" : "♪ Musique"}</button>
+      « ${t} », Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>),
+      <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a></p>`;
+  }
+  out += `<div id="friends"></div><p class="tools"><span id="net"></span><span>` +
+    `<button class="small" onclick="restartGroup()">Recommencer</button> <button class="small" onclick="restart()">Quitter la partie</button></span></p>`;
+  main.innerHTML = out;
+  const ms = $("map-scroll");
+  if (ms && MAPSCROLL[ms.dataset.key]) [ms.scrollLeft, ms.scrollTop] = MAPSCROLL[ms.dataset.key];
+  markWay();
+  if (DEBUG) setTimeout(markBest, 60);  // after the page is shown: the search can take a few seconds
+  companions();
+  music();
+}
+render(); doHash();
+// A new version of the book on the server (rebuilt during the game): a banner, and a button to load it.
+setInterval(async () => {
+  try {
+    const v = (await (await fetch("livre-version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim();
+    if (!v || v === BOOK.version || document.getElementById("new-version")) return;
+    document.body.insertAdjacentHTML("afterbegin", `<div id="new-version"><span>📖 Le livre a changé.</span>
+      <button class="go" onclick="location.href = location.pathname + '?v=${v}' + (DEBUG ? '&debug' : '')">Recharger</button></div>`);
+  } catch (e) {}
+}, 60000);
+</script><script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth, signInAnonymously, onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getDatabase, ref, set, update, get, onValue, serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const app = initializeApp({"apiKey": "AIzaSyAST14QmeSgMKbEsrEqoZqXgqysCiIs8Sc", "authDomain": "chroniques-vieux-royaume.firebaseapp.com", "databaseURL": "https://chroniques-vieux-royaume-default-rtdb.europe-west1.firebasedatabase.app", "projectId": "chroniques-vieux-royaume", "storageBucket": "chroniques-vieux-royaume.firebasestorage.app", "messagingSenderId": "977279634952", "appId": "1:977279634952:web:47c38b5fd29dc8badd4bbd"});
+const auth = getAuth(app), db = getDatabase(app);
+const warn = e => console.warn("Firebase :", e.message);
+onAuthStateChanged(auth, user => {
+  if (!user) return;
+  window.ME = user.uid;
+  // A game: one entry per game code, shared by every screen that joined it. Only the given fields are written.
+  window.groupWrite = (code, fields) => update(ref(db, "groupes/" + code), {...fields, vu: serverTimestamp()}).catch(warn);
+  window.groupJoin = async (code, init, create) => {
+    const g = (await get(ref(db, "groupes/" + code))).val();
+    if ((!g || !g.at) && !create) return false;
+    const fields = {["members/" + user.uid]: true, vu: serverTimestamp()};
+    if ((!g || !g.at) && init) Object.assign(fields, init);
+    await update(ref(db, "groupes/" + code), fields);
+    return true;
+  };
+  window.groupLeave = code => set(ref(db, "groupes/" + code + "/members/" + user.uid), null).catch(warn);
+  let stop = null;
+  window.groupListen = code => {
+    if (stop) stop();
+    stop = onValue(ref(db, "groupes/" + code), snap => window.onGroup(snap.val()));
+  };
+  window.onLogin();
+});
+signInAnonymously(auth).catch(e => {
+  warn(e);
+  window.FB_ERROR = e.code || e.message;
+  const n = document.getElementById("net");
+  if (n) n.textContent = "Hors ligne : la partie continue sur cet écran, mais n'est pas partagée.";
+});
+</script>
 </body>
 </html>

@@ -6,7 +6,18 @@
 <title>Traité de la magie vive, d&#x27;après Lusinga</title>
 <link rel="stylesheet" href="style.css?v=e5cb7d56">
 
-<style>a.livre-card { border: 2px solid var(--accent) !important; }</style>
+<style>
+.livre-box { border: 2px solid var(--accent); border-radius: 10px; padding: 8px 14px 12px; margin: 0 0 20px;
+  background: var(--paper); font-family: system-ui, sans-serif; }
+.livre-box h3 { margin: 6px 0; }
+.livre-box p { margin: 4px 0 8px; }
+.livre-box .act, .livre-box .done { display: block; margin: 6px 0; padding: 8px 12px; border: 1px solid var(--line);
+  border-radius: 8px; text-decoration: none; color: var(--ink); }
+.livre-box .act:hover { border-color: var(--accent); }
+.livre-box .act.ghost { border-style: dashed; }
+.livre-box .done { color: var(--muted); }
+a.livre-card { border: 2px solid var(--accent) !important; }
+</style><script src="livre-data.js?v=d27545f2a7" defer></script><script src="livre-site.js?v=d27545f2a7" defer></script>
 </head>
 <body>
 <header><span class="session-timer" data-start="2026-11-22T14:00" data-minutes="240" hidden></span><script>(()=>{const t=document.currentScript.previousElementSibling;
@@ -24,7 +35,7 @@ tick();setInterval(tick,1000)})()</script><div class="bar">
 <button class="burger" aria-label="Menu" aria-expanded="false"
   onclick="const h=this.closest('header');const o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)">
 <span class="lines"><span></span><span></span><span></span></span></button></div>
-<nav><a href="index.html">Accueil</a><a href="livre.html" class="livre-link">🎲 Jouer</a>
+<nav><a href="index.html">Accueil</a>
 <a href="journal.html">Campagne</a>
 <a href="quetes.html">Quêtes</a>
 <a href="pnj.html">Personnages</a>
