@@ -119,7 +119,7 @@ tick();setInterval(tick,1000)})()</script><div class="bar">
 <a href="carte.html">Carte</a>
 <a href="histoire.html">Lore</a></nav></header>
 <main><div id="game"></div></main>
-<script src="livre-data.js?v=d27545f2a7"></script>
+<script src="livre-data.js?v=8321234d62"></script>
 <script>
 var KEY = "livre-nuit-index", KEYME = "livre-nuit-index-moi";
 function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
@@ -220,7 +220,7 @@ function fields() {
 // Saved on this screen, and shared with the other screens of the same game code (when Firebase answers).
 function save() {
   store(KEY, S);
-  if (MOI && window.groupWrite) window.groupWrite(MOI.code, fields());
+  if (MOI && window.groupWrite && !DEBUG) window.groupWrite(MOI.code, fields());  // debug mode: never recorded on Firebase
 }
 function newGame() {
   UNDO = []; store("livre-retour", UNDO);
@@ -229,7 +229,7 @@ function newGame() {
   save(); connect(); render();
 }
 function connect() {
-  if (!MOI || !window.groupJoin) return;
+  if (!MOI || !window.groupJoin || DEBUG) return;
   window.groupJoin(MOI.code, S ? fields() : null, !!S).then(found => { if (found) window.groupListen(MOI.code); }).catch(e => console.warn(e));
 }
 function newCode() {
@@ -257,7 +257,7 @@ async function joinGame() {
 window.onLogin = connect;
 window.onGroup = function (g) {
   if (!MOI) return;
-  if (!g || !g.at) { if (S) window.groupWrite(MOI.code, fields()); return; }  // not on Firebase yet: this screen's game
+  if (!g || !g.at) { if (S && !DEBUG) window.groupWrite(MOI.code, fields()); return; }  // not on Firebase yet: this screen's game
   for (const k of ["codes", "objets", "path", "bric", "fouilles"]) g[k] = g[k] || [];
   g.heroes = g.heroes || {}; g.members = g.members || {};
   for (const k of BOOK.party) if (!g.heroes[k]) g.heroes[k] = heroState(heroOf(k));
