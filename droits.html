@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Droits d&#x27;auteur · Une campagne de jeu de rôle dans le Vieux Royaume</title>
+<link rel="stylesheet" href="style.css?v=e5cb7d56">
+
+<style>
+.livre-box { border: 2px solid var(--accent); border-radius: 10px; padding: 8px 14px 12px; margin: 0 0 20px;
+  background: var(--paper); font-family: system-ui, sans-serif; }
+.livre-box h3 { margin: 6px 0; }
+.livre-box p { margin: 4px 0 8px; }
+.livre-box .act, .livre-box .done { display: block; margin: 6px 0; padding: 8px 12px; border: 1px solid var(--line);
+  border-radius: 8px; text-decoration: none; color: var(--ink); }
+.livre-box .act:hover { border-color: var(--accent); }
+.livre-box .act.ghost { border-style: dashed; }
+.livre-box .done { color: var(--muted); }
+a.livre-card { border: 2px solid var(--accent) !important; }
+</style><script src="livre-data.js?v=15d66ebbf0" defer></script><script src="livre-site.js?v=15d66ebbf0" defer></script>
+</head>
+<body>
+<header><span class="session-timer" data-start="2026-11-22T14:00" data-minutes="240" hidden></span><script>(()=>{const t=document.currentScript.previousElementSibling;
+const start=new Date(t.dataset.start).getTime(),end=start+t.dataset.minutes*60000;
+const f=(ms,up)=>{const t=up?Math.ceil(ms/60000):Math.floor(ms/60000);
+return Math.floor(t/60)+" h "+String(t%60).padStart(2,"0")};
+const tick=()=>{const now=Date.now();
+if(now>end+3600000){t.hidden=true;return}
+t.hidden=false;
+if(now<start){const d=new Date(start),p=n=>String(n).padStart(2,"0");t.classList.remove("over");
+t.innerHTML="📅 Début : "+p(d.getDate())+"/"+p(d.getMonth()+1)+" "+p(d.getHours())+":"+p(d.getMinutes())+'<span class="long"> · durée prévue '+f(end-start).replace(/ 00$/,"")+"</span>"}
+else if(now<=end){t.classList.remove("over");t.textContent="⏳ "+f(end-now,true)}
+else{t.classList.add("over");t.textContent="⌛ Fin de la séance (+"+f(now-end)+")"}};
+tick();setInterval(tick,1000)})()</script><div class="bar">
+<button class="burger" aria-label="Menu" aria-expanded="false"
+  onclick="const h=this.closest('header');const o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)">
+<span class="lines"><span></span><span></span><span></span></span></button></div>
+<nav><a href="index.html">Accueil</a>
+<a href="journal.html">Campagne</a>
+<a href="quetes.html">Quêtes</a>
+<a href="pnj.html">Personnages</a>
+<a href="carte.html">Carte</a>
+<a href="histoire.html">Lore</a>
+<a href="droits.html" class=active>Droits d'auteur</a></nav></header>
+<main>
+<nav class="crumbs"><a href="index.html">Accueil</a> › <span>Droits d'auteur</span></nav>
+<h1>Droits d'auteur</h1>
+<p>Ce site est un projet de fans, sans but lucratif. Il n'est ni officiel, ni lié à <a href="https://fr.wikipedia.org/wiki/Jean-Philippe_Jaworski" target="_blank" rel="noopener">Jean-Philippe Jaworski</a> ou à ses éditeurs. Le <a class="auto" href="lieux-le-vieux-royaume.html">Vieux Royaume</a> et ses textes restent la propriété de leurs auteurs.</p><p>Les documents de jeu publiés sur <a href="https://couroberon.com/site2/tag/vieux-royaume/" target="_blank" rel="noopener">La Cour d'Obéron</a> portent la mention « Toute reproduction interdite sans autorisation ». Nous n'avons pas encore cette autorisation. Ce site reprend une grande partie de leur contenu, souvent résumé ou réécrit, parfois mot pour mot : en toute rigueur, ce n'est donc pas permis. Nous espérons que cela ne posera pas de problème, et nous retirerons tout contenu sur simple demande.</p><p>Le fond de la <a href="carte.html">carte du Vieux Royaume</a> vient aussi de La Cour d'Obéron. Il porte le logo « Les Sentiers de Magamance ». Nous y avons ajouté des lieux de notre campagne. Nous cherchons son auteur, pour le citer et lui demander son accord.</p><p>Certaines pages (héraldique, magie, <a class="auto" href="carte-ressine.html">Ressine</a>, <a class="auto" href="religions-25-chamach.html">Chamach</a>…) reprennent et résument des articles du wiki des fans <a href="https://vieuxroyaume.fandom.com/fr/wiki/" target="_blank" rel="noopener">Récits du Vieux Royaume</a>, publiés sous licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA</a>. Ces passages restent sous la même licence.</p>
+
+</main>
+</body>
+</html>
