@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L&#x27;île de Sepheraïs · Une campagne de jeu de rôle dans le Vieux Royaume</title>
+<link rel="stylesheet" href="style.css?v=e5cb7d56">
+
+<style>
+.livre-box { border: 2px solid var(--accent); border-radius: 10px; padding: 8px 14px 12px; margin: 0 0 20px;
+  background: var(--paper); font-family: system-ui, sans-serif; }
+.livre-box h3 { margin: 6px 0; }
+.livre-box p { margin: 4px 0 8px; }
+.livre-box .act, .livre-box .done { display: block; margin: 6px 0; padding: 8px 12px; border: 1px solid var(--line);
+  border-radius: 8px; text-decoration: none; color: var(--ink); }
+.livre-box .act:hover { border-color: var(--accent); }
+.livre-box .act.ghost { border-style: dashed; }
+.livre-box .done { color: var(--muted); }
+a.livre-card { border: 2px solid var(--accent) !important; }
+</style><script src="livre-data.js?v=59790389d7" defer></script><script src="livre-site.js?v=59790389d7" defer></script>
+</head>
+<body>
+<header><span class="session-timer" data-start="2026-11-22T14:00" data-minutes="240" hidden></span><script>(()=>{const t=document.currentScript.previousElementSibling;
+const start=new Date(t.dataset.start).getTime(),end=start+t.dataset.minutes*60000;
+const f=(ms,up)=>{const t=up?Math.ceil(ms/60000):Math.floor(ms/60000);
+return Math.floor(t/60)+" h "+String(t%60).padStart(2,"0")};
+const tick=()=>{const now=Date.now();
+if(now>end+3600000){t.hidden=true;return}
+t.hidden=false;
+if(now<start){const d=new Date(start),p=n=>String(n).padStart(2,"0");t.classList.remove("over");
+t.innerHTML="📅 Début : "+p(d.getDate())+"/"+p(d.getMonth()+1)+" "+p(d.getHours())+":"+p(d.getMinutes())+'<span class="long"> · durée prévue '+f(end-start).replace(/ 00$/,"")+"</span>"}
+else if(now<=end){t.classList.remove("over");t.textContent="⏳ "+f(end-now,true)}
+else{t.classList.add("over");t.textContent="⌛ Fin de la séance (+"+f(now-end)+")"}};
+tick();setInterval(tick,1000)})()</script><div class="bar">
+<button class="burger" aria-label="Menu" aria-expanded="false"
+  onclick="const h=this.closest('header');const o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)">
+<span class="lines"><span></span><span></span><span></span></span></button></div>
+<nav><a href="index.html">Accueil</a>
+<a href="journal.html">Campagne</a>
+<a href="quetes.html">Quêtes</a>
+<a href="pnj.html">Personnages</a>
+<a href="carte.html" class=active>Carte</a>
+<a href="histoire.html">Lore</a>
+<a href="droits.html">Sources et droits</a></nav></header>
+<main>
+<nav class="crumbs"><a href="index.html">Accueil</a> › <a href="carte.html">Carte</a> › <a href="carte-ressine.html">Ressine</a> › <span>L&#x27;île de Sepheraïs</span></nav>
+<h1 id="l-ile-de-sepherais">L'île de Sepheraïs</h1>
+<ul>
+<li>Une île de l'archipel de <a class="auto" href="carte-ressine.html">Ressine</a>, au centre de l'arc des îles. Elle appartient au <a href="lieux-ressine.html">royaume de Ressine</a>.</li>
+<li>Elle est gardée par le sphinx Amraphel, le Seigneur d'Orient. Les Ressiniens en parlent comme d'un gardien, mais personne parmi ceux qui sont allés le voir n'est revenu le raconter.</li>
+<li>Selon la croyance ressinienne, l'île est le jardin de <a class="auto" href="religions-25-chamach.html">Chamach</a>, le Dieu Brillant. Le sphinx protège le dieu jusqu'à son réveil.</li>
+</ul>
+<nav class="prev-next"><a href="lieux-re-cyparissa.html">← Cyparissa</a><span></span><a href="lieux-re-grande-bibliotheque-elyssa.html">La Grande Bibliothèque d&#x27;Elyssa →</a></nav>
+</main>
+</body>
+</html>

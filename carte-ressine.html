@@ -18,7 +18,7 @@
 .livre-box .act.ghost { border-style: dashed; }
 .livre-box .done { color: var(--muted); }
 a.livre-card { border: 2px solid var(--accent) !important; }
-</style><script src="livre-data.js?v=15d66ebbf0" defer></script><script src="livre-site.js?v=15d66ebbf0" defer></script>
+</style><script src="livre-data.js?v=59790389d7" defer></script><script src="livre-site.js?v=59790389d7" defer></script>
 </head>
 <body>
 <header><span class="session-timer" data-start="2026-11-22T14:00" data-minutes="240" hidden></span><script>(()=>{const t=document.currentScript.previousElementSibling;
@@ -50,9 +50,9 @@ tick();setInterval(tick,1000)})()</script><div class="bar">
 <p>Le royaume insulaire de Ressine. Cliquez sur un lieu pour accéder au contenu associé.</p>
 <section class="place-desc">
 <ul>
-<li>Royaume insulaire de la mer Erridienne, au nord-est. Sa ville principale est Elyssa.</li>
-<li>L'archipel compte plusieurs îles et villes : Elyssa, Sepheraïs, Cyparissa, Lasaïa, Rubiza, Qir, ainsi que les îles Aetées, à l'autre bout de l'archipel.</li>
-<li>La Grande Bibliothèque d'Elyssa garde des textes anciens et des traités de <a class="auto" href="magie-10-magie-vive.html">magie vive</a>.</li>
+<li>Royaume insulaire de la mer Erridienne, au nord-est. Sa ville principale est <a class="auto" href="lieux-re-elyssa.html">Elyssa</a>.</li>
+<li>L'archipel compte plusieurs îles et villes : <a class="auto" href="lieux-re-elyssa.html">Elyssa</a>, <a class="auto" href="lieux-re-sepherais.html">Sepheraïs</a>, <a class="auto" href="lieux-re-cyparissa.html">Cyparissa</a>, Lasaïa, Rubiza, Qir, ainsi que les îles Aetées, à l'autre bout de l'archipel.</li>
+<li>La <a href="lieux-re-grande-bibliotheque-elyssa.html">Grande Bibliothèque d'Elyssa</a> garde des textes anciens et des traités de <a class="auto" href="magie-10-magie-vive.html">magie vive</a>.</li>
 <li>Rival de <a class="auto" href="lieux-ciudalia.html">Ciudalia</a> sur mer. Les pirates y trouvent refuge.</li>
 <li>A signé avec <a class="auto" href="lieux-ciudalia.html">Ciudalia</a> des accords commerciaux renforcés.</li>
 <li><a class="auto" href="https://docs.google.com/spreadsheets/d/1DmyQRkxf4uARUWNZ-sOHnfMn-g9q37PphnN37z9z6Rw/edit#gid=244498134" target="_blank" rel="noopener">Ali Pashino</a> en est originaire. <a class="auto" href="https://docs.google.com/spreadsheets/d/1DmyQRkxf4uARUWNZ-sOHnfMn-g9q37PphnN37z9z6Rw/edit#gid=316296385" target="_blank" rel="noopener">Kaelis</a> vient d'au-delà, loin à l'Est.</li>
@@ -61,7 +61,7 @@ tick();setInterval(tick,1000)})()</script><div class="bar">
 <div id="map" style="aspect-ratio: 699 / 489"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const M = {"w": 699, "h": 489, "places": []};
+const M = {"w": 699, "h": 489, "places": [{"name": "Île de Sepheraïs", "x": 335, "y": 300, "text": "Le jardin de Chamach, le Dieu Brillant, gardé par le sphinx Amraphel.", "desc": "lieux-re-sepherais.html"}, {"name": "La Grande Bibliothèque d'Elyssa", "x": 395, "y": 362, "text": "À Elyssa, la capitale. Textes anciens et traités de magie vive.", "desc": "lieux-re-grande-bibliotheque-elyssa.html"}, {"name": "Elyssa", "x": 372, "y": 392, "text": "La capitale de Ressine, où réside le Chah.", "desc": "lieux-re-elyssa.html"}, {"name": "Cyparissa", "x": 215, "y": 268, "text": "Une île de l'archipel de Ressine.", "desc": "lieux-re-cyparissa.html"}]};
 const W = M.w, H = M.h;
 const map = L.map('map', {crs: L.CRS.Simple, minZoom: -4, maxZoom: 3, zoomSnap: 0, zoomDelta: 0.5});
 const bounds = [[0, 0], [H, W]];
@@ -130,7 +130,13 @@ if (any) {
   });
   render();
 }
-</script>
+</script><h2>Les lieux de l'archipel</h2>
+<ul class=cards>
+<li><a href="lieux-re-elyssa.html">Elyssa</a></li>
+<li><a href="lieux-re-cyparissa.html">Cyparissa</a></li>
+<li><a href="lieux-re-sepherais.html">Île de Sepheraïs</a></li>
+<li><a href="lieux-re-grande-bibliotheque-elyssa.html">La Grande Bibliothèque d&#x27;Elyssa</a></li>
+</ul>
 <footer class="sources"><p>📖 Source des images : <a href="https://www.lelombard.com/bd/gagner-la-guerre">Gagner la guerre, la bande dessinée (Le Lombard)</a></p></footer>
 <nav class="prev-next"><a href="lieux-cinq-vallees.html">← Les Cinq Vallées</a><span></span><a href="lieux-roche-brisee.html">Les Roches Brisées →</a></nav>
 </main>
